@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Trevo">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#09040f">
+<title>Trevo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --serif:'Cormorant Garamond',Georgia,serif;
+  --bg:#09040f;
+  --l1:rgba(255,255,255,.93);--l2:rgba(235,235,245,.62);--l3:rgba(235,235,245,.34);
+  --sep:rgba(255,255,255,.1);
+  --glass:rgba(220,200,255,.06);
+  --rim:rgba(255,255,255,.22);--rim2:rgba(255,255,255,.06);
+  --shadow:0 10px 40px rgba(0,0,0,.45);
+  --fill:rgba(120,120,128,.24);
+  --acc:#B45CFF;--acc2:#E05BD0;--green:#30D158;--orange:#FF9F0A;--red:#FF453A;--yellow:#FFD60A;--teal:#64D2FF;--gray:#8E8E93;
+  --sheet:rgba(28,16,40,.86);--bar:rgba(24,13,34,.82);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{background:var(--bg);color:var(--l1);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter",system-ui,sans-serif;font-size:16px;line-height:1.35;letter-spacing:-.01em;-webkit-font-smoothing:antialiased}
+body{min-height:100vh;overflow-x:hidden}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+input,select,textarea{font:inherit;color:var(--l1)}
+svg.i{width:1em;height:1em;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+
+.wall{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;background:radial-gradient(120% 80% at 50% 0%,#1f0b33 0%,#0d0517 55%,#060209 100%)}
+.neb{position:absolute;border-radius:50%;filter:blur(70px);mix-blend-mode:screen;animation:drift 70s ease-in-out infinite alternate}
+.neb.a{width:620px;height:420px;left:-240px;top:-150px;background:radial-gradient(closest-side,rgba(150,70,255,.45),rgba(90,40,170,.16) 60%,transparent)}
+.neb.b{width:520px;height:520px;right:-260px;top:28%;background:radial-gradient(closest-side,rgba(220,80,200,.28),rgba(120,40,120,.1) 60%,transparent);animation-duration:90s;animation-delay:-20s}
+.neb.c{width:560px;height:380px;left:-180px;bottom:-170px;background:radial-gradient(closest-side,rgba(80,120,255,.22),rgba(40,60,160,.08) 60%,transparent);animation-duration:80s;animation-delay:-40s}
+.tw{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;box-shadow:0 0 7px 1px rgba(210,190,255,.8);animation:tw 4s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:.15;transform:scale(.7)}50%{opacity:1;transform:scale(1.2)}}
+@keyframes drift{from{transform:translate(0,0) scale(1)}to{transform:translate(40px,30px) scale(1.08)}}
+@media (prefers-reduced-motion:reduce){.neb,.tw{animation:none}}
+
+.app{position:relative;z-index:1;max-width:440px;margin:0 auto;min-height:100vh;padding:calc(14px + env(safe-area-inset-top)) 16px calc(120px + env(safe-area-inset-bottom))}
+.glass{position:relative;background:var(--glass);backdrop-filter:blur(28px) saturate(180%);-webkit-backdrop-filter:blur(28px) saturate(180%);
+  box-shadow:inset 0 1px 0 var(--rim),inset 0 -1px 0 var(--rim2),inset 0 0 0 .5px var(--rim2),var(--shadow)}
+.glass:before{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(135deg,rgba(255,255,255,.13),rgba(255,255,255,0) 38%,rgba(255,255,255,0) 70%,rgba(255,255,255,.05))}
+
+.hdr{display:flex;justify-content:space-between;align-items:flex-end;margin:26px 4px 18px}
+.eyebrow{font-size:13px;font-weight:600;color:var(--l2);text-transform:uppercase;letter-spacing:.03em}
+h1{font-size:34px;font-weight:700;letter-spacing:-.025em;line-height:1.1;margin-top:2px}
+.circ{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-size:19px}
+.card{border-radius:24px;padding:18px;margin-bottom:14px}
+.ct{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.ct h3{font-size:13px;font-weight:600;color:var(--l2);text-transform:uppercase;letter-spacing:.03em}
+.ct .lnk{font-size:14px;color:var(--acc);font-weight:600}
+.sec{font-size:13px;font-weight:600;color:var(--l2);text-transform:uppercase;letter-spacing:.03em;margin:22px 6px 10px}
+.muted{color:var(--l2)}.dim{color:var(--l3)}.small{font-size:13px}.tiny{font-size:11.5px}
+.row{display:flex;align-items:center;gap:10px}.sp{justify-content:space-between}.wrap{flex-wrap:wrap}
+.big{font-size:30px;font-weight:700;letter-spacing:-.02em}
+.serif{font-family:var(--serif);font-style:italic;font-weight:500}
+.pos{color:var(--green)}.neg{color:var(--red)}
+
+.balls{display:flex;flex-wrap:wrap;gap:6px}
+.ball{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:700;font-variant-numeric:tabular-nums;
+  background:linear-gradient(160deg,#c47bff,#7a2fd6);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 3px 10px rgba(120,40,210,.35)}
+.ball.sm{width:25px;height:25px;font-size:11.5px}
+.ball.off{background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.1);color:var(--l3)}
+.ball.hit{background:linear-gradient(160deg,#5ef08a,#1a9e48);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 3px 10px rgba(30,170,80,.35)}
+
+.grid5{display:grid;grid-template-columns:repeat(5,1fr);gap:9px}
+.cell{aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font-size:17px;font-weight:650;font-variant-numeric:tabular-nums;
+  background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.12);transition:transform .12s,background .15s;position:relative}
+.cell:active{transform:scale(.92)}
+.cell.on{background:linear-gradient(160deg,#c47bff,#7a2fd6);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 4px 14px rgba(120,40,210,.45)}
+.cell.fix{background:linear-gradient(160deg,#5ef08a,#1a9e48)}
+.cell.exc{background:rgba(255,69,58,.14);color:rgba(255,120,110,.8);text-decoration:line-through;box-shadow:inset 0 0 0 1px rgba(255,69,58,.35)}
+.cell .sub{position:absolute;bottom:10%;font-size:9.5px;font-weight:600;color:var(--l2)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;height:46px;padding:0 18px;border-radius:15px;font-weight:600;font-size:16px;
+  background:linear-gradient(160deg,#a54dff,#7a2fd6);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 6px 20px rgba(120,40,210,.35)}
+.btn.full{width:100%}.btn.sec2{background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.14)}
+.btn.sm{height:36px;font-size:14px;padding:0 13px;border-radius:12px}
+.btn.danger{background:rgba(255,69,58,.16);color:#ff7a70;box-shadow:inset 0 0 0 .5px rgba(255,69,58,.3)}
+.btn:active{transform:scale(.97)}
+.btn[disabled]{opacity:.4}
+
+.seg{display:flex;padding:3px;border-radius:13px;background:rgba(118,118,128,.22);margin-bottom:14px}
+.seg button{flex:1;height:32px;border-radius:10px;font-size:14px;font-weight:600;color:var(--l2)}
+.seg button.on{background:rgba(255,255,255,.16);color:var(--l1);box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.pills{display:flex;gap:7px;flex-wrap:wrap}
+.pill{height:32px;padding:0 13px;border-radius:16px;font-size:14px;font-weight:600;background:rgba(255,255,255,.08);color:var(--l2);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.1)}
+.pill.on{background:rgba(180,92,255,.25);color:#e2c4ff;box-shadow:inset 0 0 0 1px rgba(180,92,255,.55)}
+
+.badges{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}
+.bdg{font-size:11.5px;font-weight:600;padding:3px 8px;border-radius:8px;background:rgba(255,255,255,.08);color:var(--l2)}
+.bdg.g{background:rgba(48,209,88,.15);color:#6fe596}.bdg.o{background:rgba(255,159,10,.15);color:#ffc062}.bdg.p{background:rgba(180,92,255,.18);color:#d9b3ff}.bdg.r{background:rgba(255,69,58,.15);color:#ff8a80}
+
+.list{border-radius:22px;overflow:hidden}
+.li{display:flex;align-items:center;gap:12px;padding:13px 16px;position:relative}
+.li+.li:before{content:'';position:absolute;top:0;left:16px;right:0;height:.5px;background:var(--sep)}
+.li .grow{flex:1;min-width:0}
+.li .t{font-weight:600;font-size:15.5px}.li .s{font-size:13px;color:var(--l2);margin-top:1px}
+.chev{color:var(--l3)}
+
+.frow{display:flex;align-items:center;justify-content:space-between;padding:11px 0}
+.frow+.frow{border-top:.5px solid var(--sep)}
+.frow .lbl{font-weight:600;font-size:15px}.frow .hint{font-size:12px;color:var(--l2);margin-top:1px}
+.stp{display:flex;align-items:center;gap:6px}
+.stp button{width:30px;height:30px;border-radius:9px;background:rgba(255,255,255,.1);font-size:17px;font-weight:600}
+.stp b{min-width:26px;text-align:center;font-variant-numeric:tabular-nums}
+.tgl{width:51px;height:31px;border-radius:16px;background:rgba(120,120,128,.32);position:relative;transition:background .2s;flex-shrink:0}
+.tgl:after{content:'';position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.3);transition:transform .2s}
+.tgl.on{background:var(--green)}.tgl.on:after{transform:translateX(20px)}
+.rng{display:flex;align-items:center;gap:4px;font-variant-numeric:tabular-nums}
+.rng .stp button{width:26px;height:26px;font-size:15px}
+
+.bar{height:8px;border-radius:5px;background:rgba(255,255,255,.08);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,#8f3df0,#e05bd0)}
+.hist{display:flex;align-items:flex-end;gap:3px;height:96px;margin-top:8px}
+.hist div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px}
+.hist i{display:block;width:100%;border-radius:5px 5px 2px 2px;background:rgba(180,92,255,.35);min-height:2px}
+.hist i.in{background:linear-gradient(180deg,#c47bff,#7a2fd6)}
+.hist span{font-size:10px;color:var(--l3);font-variant-numeric:tabular-nums}
+.tbl{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+.tbl th{font-size:11px;color:var(--l2);font-weight:600;text-align:right;padding:6px 4px;text-transform:uppercase}
+.tbl td{text-align:right;padding:8px 4px;border-top:.5px solid var(--sep)}
+.tbl th:first-child,.tbl td:first-child{text-align:left}
+
+.ring{position:relative;width:118px;height:118px;flex-shrink:0}
+.ring svg{transform:rotate(-90deg)}
+.ring .c{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+
+.tabbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom));z-index:20;display:flex;gap:2px;padding:6px;border-radius:30px;background:var(--bar);width:min(400px,calc(100% - 28px))}
+.tabbar button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 0 5px;border-radius:24px;color:var(--l2);font-size:10.5px;font-weight:600}
+.tabbar button svg{font-size:23px}
+.tabbar button.on{color:#e2c4ff;background:rgba(180,92,255,.18)}
+
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:40;opacity:0;pointer-events:none;transition:opacity .25s}
+.ov.on{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:41;max-width:460px;margin:0 auto;border-radius:28px 28px 0 0;background:var(--sheet);
+  backdrop-filter:blur(40px) saturate(180%);-webkit-backdrop-filter:blur(40px) saturate(180%);box-shadow:inset 0 1px 0 var(--rim),0 -10px 40px rgba(0,0,0,.5);
+  padding:10px 18px calc(24px + env(safe-area-inset-bottom));transform:translateY(105%);transition:transform .32s cubic-bezier(.2,.9,.25,1),visibility 0s .32s;visibility:hidden;max-height:90vh;overflow-y:auto}
+.sheet.on{transform:none;visibility:visible;transition:transform .32s cubic-bezier(.2,.9,.25,1)}
+.grab{width:38px;height:5px;border-radius:3px;background:rgba(255,255,255,.25);margin:0 auto 12px}
+.sheet h2{font-size:21px;font-weight:700;margin-bottom:14px;letter-spacing:-.02em}
+.fld{display:block;margin-bottom:12px}
+.fld span{display:block;font-size:13px;color:var(--l2);font-weight:600;margin-bottom:6px}
+.fld input,.fld select,.fld textarea{width:100%;height:46px;border-radius:13px;border:0;background:rgba(255,255,255,.08);padding:0 14px;outline:none;box-shadow:inset 0 0 0 .5px rgba(255,255,255,.12);-webkit-appearance:none;appearance:none}
+.fld textarea{height:80px;padding:12px 14px;resize:none}
+
+.toast{position:fixed;left:50%;top:calc(12px + env(safe-area-inset-top));transform:translate(-50%,-140%);z-index:60;padding:12px 18px;border-radius:18px;background:rgba(40,26,56,.92);
+  backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);box-shadow:inset 0 1px 0 var(--rim),var(--shadow);font-size:14.5px;font-weight:600;transition:transform .35s cubic-bezier(.2,.9,.25,1);max-width:90%;text-align:center}
+.toast.on{transform:translate(-50%,0)}
+.empty{text-align:center;padding:26px 10px;color:var(--l2);font-size:14.5px}
+.note{font-size:13px;color:var(--l2);line-height:1.45}
+.note b{color:var(--l1)}
+.gcard{border-radius:20px;padding:14px;margin-bottom:10px}
+.acts{display:flex;gap:7px;margin-top:12px}
+.acts .btn{flex:1}
+.kpi{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:4px}
+.kpi div{background:rgba(255,255,255,.05);border-radius:14px;padding:10px;text-align:center}
+.kpi b{display:block;font-size:17px;font-variant-numeric:tabular-nums}
+.kpi span{font-size:11px;color:var(--l2)}
+.guide p{font-size:14px;line-height:1.5;color:var(--l2);margin-bottom:10px}
+.guide p b{color:var(--l1)}
+.view{display:none;animation:fade .25s}.view.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="wall" id="wall"><div class="neb a"></div><div class="neb b"></div><div class="neb c"></div></div>
+
+<main class="app">
+  <!-- ============ INÍCIO ============ -->
+  <section class="view on" id="v-home">
+    <div class="hdr">
+      <div><div class="eyebrow" id="h-month"></div><h1>Trevo</h1></div>
+      <button class="circ glass" onclick="openSettings()" aria-label="Ajustes"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
+    </div>
+    <div id="home"></div>
+  </section>
+
+  <!-- ============ JOGAR ============ -->
+  <section class="view" id="v-play">
+    <div class="hdr"><div><div class="eyebrow">Montar jogos</div><h1>Jogar</h1></div></div>
+    <div class="seg" id="playSeg"><button class="on" data-m="gen">Gerador</button><button data-m="vol">Volante</button></div>
+    <div id="play"></div>
+  </section>
+
+  <!-- ============ APOSTAS ============ -->
+  <section class="view" id="v-bets">
+    <div class="hdr"><div><div class="eyebrow">Controle</div><h1>Apostas</h1></div>
+      <button class="circ glass" onclick="openBetSheet()" aria-label="Nova aposta"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button></div>
+    <div id="bets"></div>
+  </section>
+
+  <!-- ============ ANÁLISE ============ -->
+  <section class="view" id="v-stats">
+    <div class="hdr"><div><div class="eyebrow" id="s-count"></div><h1>Análise</h1></div></div>
+    <div class="seg" id="statSeg"><button class="on" data-m="dez">Dezenas</button><button data-m="pad">Padrões</button><button data-m="prob">Chances</button></div>
+    <div id="stats"></div>
+  </section>
+</main>
+
+<nav class="tabbar glass" id="tabbar">
+  <button class="on" data-v="home"><svg class="i" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>Início</button>
+  <button data-v="play"><svg class="i" viewBox="0 0 24 24"><circle cx="6" cy="6" r="2"/><circle cx="12" cy="6" r="2"/><circle cx="18" cy="6" r="2"/><circle cx="6" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="18" cy="12" r="2"/><circle cx="6" cy="18" r="2"/><circle cx="12" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg>Jogar</button>
+  <button data-v="bets"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h16v4a2 2 0 0 0 0 4v4H4v-4a2 2 0 0 0 0-4z"/><path d="M10 7v12" stroke-dasharray="2 2.5"/></svg>Apostas</button>
+  <button data-v="stats"><svg class="i" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Análise</button>
+</nav>
+
+<div class="ov" id="ov" onclick="closeSheet()"></div>
+<div class="sheet" id="sheet"><div class="grab"></div><div id="sheetBody"></div></div>
+<div class="toast" id="toast"></div>
+<input type="file" id="fileIn" accept="application/json" hidden>
+
+<script>
+/* ================= utilidades ================= */
+const $ = s => document.querySelector(s);
+const PRICE = {15:3.5,16:56,17:476,18:2856,19:13566,20:54264};
+const FIX = {11:7,12:14,13:35};
+const PRIMES = new Set([2,3,5,7,11,13,17,19,23]);
+const FRAME = new Set([1,2,3,4,5,6,10,11,15,16,20,21,22,23,24,25]);
+const TEIM = [1,2,3,4,6,8,9,12,18,24];
+const MONTHS = ['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+const brl = v => (v<0?'-':'')+'R$ '+Math.abs(v).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+const brl0 = v => (v<0?'-':'')+'R$ '+Math.abs(Math.round(v)).toLocaleString('pt-BR');
+const num = v => v.toLocaleString('pt-BR');
+const pad = n => String(n).padStart(2,'0');
+const pop = x => { x = x - ((x>>>1)&0x55555555); x = (x&0x33333333)+((x>>>2)&0x33333333); return (((x+(x>>>4))&0x0F0F0F0F)*0x01010101)>>>24; };
+const maskOf = arr => arr.reduce((m,n)=>m|(1<<(n-1)),0);
+const arrOf = m => { const a=[]; for(let i=1;i<=25;i++) if(m&(1<<(i-1))) a.push(i); return a; };
+const C = (n,k) => { if(k<0||k>n) return 0; let r=1; for(let i=1;i<=k;i++) r=r*(n-k+i)/i; return Math.round(r); };
+const uid = () => Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const esc = s => String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmtDate = iso => { if(!iso) return ''; const [y,m,d]=iso.split('-'); return `${d}/${m}/${y}`; };
+const monthKey = d => { const x=new Date(d); return x.getFullYear()+'-'+pad(x.getMonth()+1); };
+function toast(msg){ const t=$('#toast'); t.textContent=msg; t.classList.add('on'); clearTimeout(toast._t); toast._t=setTimeout(()=>t.classList.remove('on'),2300); }
+function haptic(){ try{ navigator.vibrate && navigator.vibrate(8); }catch(e){} }
+
+/* ================= estado (só no aparelho) ================= */
+const KEY = 'trevo.v1';
+const DEF = { budget:50, bets:[], saved:[], extraDraws:[], gen:{mode:'neutro',qty:3,marks:{},f:{pares:[6,9,1],primos:[4,7,1],moldura:[8,11,1],soma:[170,220,1],rep:[7,10,1],seq:[1,8,1]}} };
+let S;
+try { S = Object.assign(structuredClone(DEF), JSON.parse(localStorage.getItem(KEY)||'{}')); } catch(e){ S = structuredClone(DEF); }
+S.gen = Object.assign(structuredClone(DEF.gen), S.gen||{}); S.gen.f = Object.assign(structuredClone(DEF.gen.f), S.gen.f||{});
+const save = () => { try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){ toast('Não consegui salvar no aparelho'); } };
+
+/* ================= dados dos sorteios ================= */
+let DRAWS = [], BYN = new Map(), BYMASK = new Map(), NEXT = null, DB_UPDATED = null;
+function ingest(rows){
+  const map = new Map(DRAWS.map(d=>[d.n,d]));
+  for(const r of rows){
+    const nums=[]; for(let i=0;i<30;i+=2) nums.push(+r[2].slice(i,i+2));
+    const old = map.get(r[0]);
+    map.set(r[0], {n:r[0], d:r[1]||old?.d||null, nums, m:maskOf(nums), w15:r[3]??old?.w15??null, p15:r[4]??old?.p15??null, w14:r[5]??old?.w14??null, p14:r[6]??old?.p14??null});
+  }
+  DRAWS = [...map.values()].sort((a,b)=>a.n-b.n);
+  BYN = new Map(DRAWS.map(d=>[d.n,d]));
+  BYMASK = new Map(); for(const d of DRAWS) if(!BYMASK.has(d.m)) BYMASK.set(d.m,d.n);
+  STATS_CACHE = {};
+}
+const last = () => DRAWS[DRAWS.length-1];
+
+async function loadData(){
+  try{
+    const r = await fetch('data/lotofacil.json',{cache:'no-cache'});
+    const db = await r.json();
+    ingest(db.draws); NEXT = db.next; DB_UPDATED = db.updated;
+  }catch(e){ console.warn(e); }
+  if(S.extraDraws.length) ingest(S.extraDraws);
+  renderAll();
+  liveCheck();
+}
+// tenta pegar o último resultado direto da internet (caso o GitHub ainda não tenha atualizado)
+async function liveCheck(manual){
+  const ctl = new AbortController(); const to = setTimeout(()=>ctl.abort(), 8000);
+  try{
+    const r = await fetch('https://loteriascaixa-api.herokuapp.com/api/lotofacil/latest',{signal:ctl.signal});
+    const c = await r.json();
+    const fx = (k)=>{ const p=(c.premiacoes||[]).find(p=>String(p.descricao).startsWith(String(k))); return p?[p.ganhadores,p.valorPremio]:[null,null]; };
+    if(c && c.concurso && (!last() || c.concurso >= last().n)){
+      const [w15,p15]=fx(15),[w14,p14]=fx(14);
+      const [dd,mm,yy]=(c.data||'').split('/');
+      const row=[c.concurso, yy?`${yy}-${mm}-${dd}`:null, c.dezenas.map(Number).sort((a,b)=>a-b).map(pad).join(''), w15,p15,w14,p14];
+      const isNew = !last() || c.concurso > last().n;
+      S.extraDraws = S.extraDraws.filter(x=>x[0]!==row[0]).concat([row]).slice(-40); save();
+      ingest([row]);
+      if(c.proximoConcurso){ const [d2,m2,y2]=(c.dataProximoConcurso||'').split('/'); NEXT={concurso:c.proximoConcurso,data:y2?`${y2}-${m2}-${d2}`:null,estimativa:c.valorEstimadoProximoConcurso,acumulou:c.acumulou}; }
+      renderAll();
+      if(manual) toast(isNew?`Concurso ${c.concurso} carregado`:'Já está atualizado');
+    } else if(manual) toast('Já está atualizado');
+  }catch(e){ if(manual) toast('Sem resposta agora — o GitHub atualiza sozinho após cada sorteio'); }
+  clearTimeout(to);
+}
+
+/* ================= próximo sorteio ================= */
+function nextDraw(){
+  const l = last();
+  let n = l ? l.n+1 : null, date = null, est = null;
+  if(NEXT && NEXT.concurso && l && NEXT.concurso > l.n){ n = NEXT.concurso; date = NEXT.data; est = NEXT.estimativa; }
+  if(!date){ // seg a sáb, 20h
+    const d = new Date(); if(d.getHours()>=20) d.setDate(d.getDate()+1);
+    while(d.getDay()===0) d.setDate(d.getDate()+1);
+    date = d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+  }
+  return {n,date,est};
+}
+
+/* ================= apostas: conferência ================= */
+function betConcursos(b){ const a=[]; for(let i=0;i<(b.teim||1);i++) a.push(b.concurso+i); return a; }
+function prizeFor(nums, mask, draw){
+  const h = pop(mask & draw.m), n = nums.length; let prize = 0, pending = false; const det = {};
+  for(let k=11;k<=15;k++){
+    const cnt = C(h,k)*C(n-h,15-k); if(!cnt) continue; det[k]=cnt;
+    let v = k<=13 ? FIX[k] : (k===14 ? draw.p14 : draw.p15);
+    if(v==null || (k===15 && !v)) { pending = true; continue; }
+    prize += cnt*v;
+  }
+  return {h,prize,pending,det};
+}
+function betStatus(b){
+  const mask = maskOf(b.nums); let prize=0, done=0, pending=false, best=0; const res=[];
+  for(const c of betConcursos(b)){
+    const d = BYN.get(c);
+    if(!d){ res.push({c}); continue; }
+    const r = prizeFor(b.nums,mask,d); done++;
+    if(b.manual && b.manual[c]!=null){ r.prize = +b.manual[c]; r.pending=false; }
+    prize += r.prize; pending = pending || r.pending; best = Math.max(best, r.h);
+    res.push({c,...r});
+  }
+  return {prize, done, total:(b.teim||1), pending, best, res};
+}
+const betCost = b => PRICE[b.nums.length]*(b.teim||1);
+
+/* ================= histórico de um jogo ================= */
+function backtest(mask){
+  const cnt = {11:0,12:0,13:0,14:0,15:0}; let best=0, bestN=null, won=0;
+  for(const d of DRAWS){
+    const h = pop(mask & d.m);
+    if(h>=11){ cnt[h]++; won += h<=13?FIX[h]:(h===14?(d.p14||0):(d.p15||0)); }
+    if(h>best){ best=h; bestN=d.n; }
+  }
+  return {cnt,best,bestN,won,cost:DRAWS.length*3.5,exact:BYMASK.get(mask)||null};
+}
+
+/* ================= estatísticas ================= */
+let STATS_CACHE = {};
+function feats(nums, prevMask){
+  const s = new Set(nums); let seq=0,c=0;
+  for(let i=1;i<=25;i++){ c = s.has(i)?c+1:0; if(c>seq) seq=c; }
+  return {
+    pares: nums.filter(x=>x%2===0).length,
+    primos: nums.filter(x=>PRIMES.has(x)).length,
+    moldura: nums.filter(x=>FRAME.has(x)).length,
+    soma: nums.reduce((a,b)=>a+b,0),
+    rep: prevMask==null?null:pop(maskOf(nums)&prevMask),
+    seq
+  };
+}
+function stats(win){
+  if(STATS_CACHE[win]) return STATS_CACHE[win];
+  const D = win==='all'?DRAWS:DRAWS.slice(-win);
+  const freq = Array(26).fill(0), atraso = Array(26).fill(null);
+  for(const d of D) for(const x of d.nums) freq[x]++;
+  for(let i=DRAWS.length-1, k=0; i>=0; i--, k++){ for(const x of DRAWS[i].nums) if(atraso[x]===null) atraso[x]=k; if(atraso.slice(1).every(v=>v!==null)) break; }
+  const dist = {pares:{},primos:{},moldura:{},soma:{},rep:{},seq:{}};
+  const startIdx = DRAWS.length - D.length;
+  D.forEach((d,j)=>{
+    const prev = DRAWS[startIdx+j-1];
+    const f = feats(d.nums, prev?prev.m:null);
+    for(const k in f){ if(f[k]==null) continue; const key = k==='soma'?Math.floor(f[k]/10)*10:f[k]; dist[k][key]=(dist[k][key]||0)+1; }
+  });
+  return STATS_CACHE[win] = {D,freq,atraso,dist,n:D.length};
+}
+// % dos sorteios reais que passariam pelos filtros ligados
+function filterCoverage(){
+  const f = S.gen.f; let ok=0, tot=0;
+  DRAWS.forEach((d,i)=>{ const prev=DRAWS[i-1]; const v=feats(d.nums, prev?prev.m:null); tot++; if(passes(v,f)) ok++; });
+  // % de todas as combinações possíveis (amostra aleatória)
+  let rok=0; const N=6000, lm = last()?last().m:null;
+  for(let i=0;i<N;i++){ const g=randomGame(); if(passes(feats(g,lm),f)) rok++; }
+  return {real: tot?ok/tot:0, all: rok/N};
+}
+function passes(v,f){
+  for(const k in f){ const [lo,hi,on]=f[k]; if(!on || v[k]==null) continue; if(v[k]<lo||v[k]>hi) return false; }
+  return true;
+}
+function randomGame(){ const a=[...Array(25)].map((_,i)=>i+1); for(let i=24;i>0;i--){ const j=Math.random()*(i+1)|0; [a[i],a[j]]=[a[j],a[i]]; } return a.slice(0,15).sort((x,y)=>x-y); }
+
+/* ================= gerador ================= */
+function generate(){
+  const g = S.gen, fixed=[], excl=new Set();
+  for(const k in g.marks){ if(g.marks[k]==='f') fixed.push(+k); if(g.marks[k]==='x') excl.add(+k); }
+  if(fixed.length>15) return toast('Máximo de 15 fixas');
+  if(25-excl.size<15) return toast('Excluiu dezenas demais');
+  const st = stats(100), lm = last()?last().m:null;
+  const weight = x => g.mode==='quentes' ? Math.pow(st.freq[x]+1,2) : g.mode==='atrasadas' ? 1+(st.atraso[x]||0)*1.5 : 1;
+  const pool = []; for(let i=1;i<=25;i++) if(!excl.has(i) && !fixed.includes(i)) pool.push(i);
+  const out = [], seen = new Set(S.saved.map(s=>maskOf(s.nums)));
+  let tries = 0;
+  while(out.length < g.qty && tries < 60000){
+    tries++;
+    const pick=[...fixed], av=[...pool];
+    while(pick.length<15){
+      const tot = av.reduce((s,x)=>s+weight(x),0); let r=Math.random()*tot, idx=0;
+      for(;idx<av.length;idx++){ r-=weight(av[idx]); if(r<=0) break; }
+      pick.push(av.splice(Math.min(idx,av.length-1),1)[0]);
+    }
+    pick.sort((a,b)=>a-b);
+    const m = maskOf(pick);
+    if(seen.has(m) || BYMASK.has(m)) continue;
+    if(!passes(feats(pick,lm), g.f)) continue;
+    seen.add(m); out.push(pick);
+  }
+  if(out.length<g.qty) toast('Filtros muito apertados — afrouxe um pouco');
+  GENERATED = out; haptic(); renderPlay();
+}
+let GENERATED = [];
+
+/* ================= navegação ================= */
+let VIEW='home', PLAYM='gen', STATM='dez', SWIN=100, VOL=new Set();
+document.querySelectorAll('#tabbar button').forEach(b=>b.onclick=()=>go(b.dataset.v));
+function go(v){
+  VIEW=v; document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));
+  document.querySelectorAll('#tabbar button').forEach(x=>x.classList.toggle('on',x.dataset.v===v));
+  window.scrollTo(0,0); renderAll();
+}
+document.querySelectorAll('#playSeg button').forEach(b=>b.onclick=()=>{ PLAYM=b.dataset.m; document.querySelectorAll('#playSeg button').forEach(x=>x.classList.toggle('on',x===b)); renderPlay(); });
+document.querySelectorAll('#statSeg button').forEach(b=>b.onclick=()=>{ STATM=b.dataset.m; document.querySelectorAll('#statSeg button').forEach(x=>x.classList.toggle('on',x===b)); renderStats(); });
+function renderAll(){ renderHome(); if(VIEW==='play') renderPlay(); if(VIEW==='bets') renderBets(); if(VIEW==='stats') renderStats(); }
+
+/* ================= render: bolinhas ================= */
+const ballsHTML = (nums, hitMask, sm) => `<div class="balls">${nums.map(n=>`<span class="ball ${sm?'sm':''} ${hitMask!=null?((hitMask&(1<<(n-1)))?'hit':'off'):''}">${pad(n)}</span>`).join('')}</div>`;
+
+/* ================= INÍCIO ================= */
+function monthSpend(key){ return S.bets.filter(b=>monthKey(b.created)===key).reduce((s,b)=>s+betCost(b),0); }
+function renderHome(){
+  const now = new Date(); $('#h-month').textContent = MONTHS[now.getMonth()]+' '+now.getFullYear();
+  const mk = monthKey(now), spent = monthSpend(mk), left = S.budget-spent, pct = Math.min(1, S.budget?spent/S.budget:0);
+  const R=50, CIRC=2*Math.PI*R;
+  const nx = nextDraw(), l = last();
+  let totCost=0, totWon=0, pend=0, hits={11:0,12:0,13:0,14:0,15:0};
+  for(const b of S.bets){ totCost+=betCost(b); const s=betStatus(b); totWon+=s.prize; if(s.done<s.total) pend++; s.res.forEach(r=>{ if(r.h>=11) hits[r.h]++; }); }
+  const bal = totWon-totCost;
+  const lastMine = l ? S.bets.filter(b=>betConcursos(b).includes(l.n)) : [];
+  const nxDate = new Date(nx.date+'T20:00:00-03:00');
+  const diffH = Math.max(0,(nxDate-now)/36e5);
+  const when = diffH<1 ? 'em instantes' : diffH<24 ? `em ${Math.round(diffH)}h` : `${['dom','seg','ter','qua','qui','sex','sáb'][nxDate.getDay()]}, ${fmtDate(nx.date).slice(0,5)}`;
+  $('#home').innerHTML = `
+  <div class="card glass">
+    <div class="ct"><h3>Orçamento do mês</h3><button class="lnk" onclick="editBudget()">Editar</button></div>
+    <div class="row" style="gap:18px">
+      <div class="ring"><svg width="118" height="118"><circle cx="59" cy="59" r="${R}" stroke="rgba(255,255,255,.08)" stroke-width="11" fill="none"/>
+        <circle cx="59" cy="59" r="${R}" stroke="url(#rg)" stroke-width="11" fill="none" stroke-linecap="round" stroke-dasharray="${CIRC}" stroke-dashoffset="${CIRC*(1-pct)}"/>
+        <defs><linearGradient id="rg"><stop offset="0" stop-color="${left<0?'#ff453a':'#8f3df0'}"/><stop offset="1" stop-color="${left<0?'#ff9f0a':'#e05bd0'}"/></linearGradient></defs></svg>
+        <div class="c"><div><div style="font-size:21px;font-weight:700">${Math.round(pct*100)}%</div><div class="tiny muted">usado</div></div></div></div>
+      <div style="flex:1">
+        <div class="small muted">Restam</div>
+        <div class="big ${left<0?'neg':''}">${brl(left)}</div>
+        <div class="small muted" style="margin-top:4px">${brl(spent)} de ${brl(S.budget)}</div>
+        <div class="small" style="margin-top:6px;color:${left<0?'var(--red)':'#d9b3ff'}">${left<0?'Passou do limite deste mês':`≈ ${Math.floor(left/3.5)} jogos simples`}</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card glass">
+    <div class="ct"><h3>Próximo sorteio</h3><span class="small muted">${nx.n?'Concurso '+nx.n:''}</span></div>
+    <div class="row sp">
+      <div><div class="big" style="font-size:24px">${nx.est?brl0(nx.est):'—'}</div><div class="small muted">${nx.est?'prêmio estimado':'estimativa indisponível'}</div></div>
+      <div style="text-align:right"><div style="font-weight:700">${when}</div><div class="small muted">às 20h</div></div>
+    </div>
+    <div class="acts"><button class="btn sm" onclick="go('play')">Montar jogo</button><button class="btn sm sec2" onclick="openBetSheet()">Registrar aposta</button></div>
+  </div>
+
+  ${l?`<div class="card glass">
+    <div class="ct"><h3>Último resultado</h3><span class="small muted">${l.n}${l.d?' · '+fmtDate(l.d):''}</span></div>
+    ${ballsHTML(l.nums)}
+    ${l.w15!=null?`<div class="small muted" style="margin-top:10px">${l.w15? `${l.w15} ganhador${l.w15>1?'es':''} de 15 · ${brl(l.p15)}` : 'Acumulou! Ninguém fez 15'}${l.p14?` · 14 acertos: ${brl(l.p14)}`:''}</div>`:''}
+    ${lastMine.length?`<div style="margin-top:12px;padding-top:12px;border-top:.5px solid var(--sep)">${lastMine.map(b=>{ const r=prizeFor(b.nums,maskOf(b.nums),l); return `<div class="row sp small"><span>Seu jogo: <b>${r.h} acertos</b></span><span class="${r.prize?'pos':'muted'}">${r.prize?brl(r.prize):(r.pending?'conferir':'sem prêmio')}</span></div>`; }).join('')}</div>`:''}
+    <button class="lnk small" style="margin-top:10px;color:var(--acc);font-weight:600" onclick="liveCheck(true)">Atualizar agora</button>
+  </div>`:''}
+
+  <div class="card glass">
+    <div class="ct"><h3>Balanço geral</h3><span class="small muted">${S.bets.length} aposta${S.bets.length!==1?'s':''}</span></div>
+    <div class="kpi">
+      <div><b>${brl0(totCost)}</b><span>apostado</span></div>
+      <div><b class="${totWon?'pos':''}">${brl0(totWon)}</b><span>ganho</span></div>
+      <div><b class="${bal>=0?'pos':'neg'}">${bal>=0?'+':''}${brl0(bal)}</b><span>saldo</span></div>
+    </div>
+    <div class="badges">${[11,12,13,14,15].map(k=>`<span class="bdg ${hits[k]?'g':''}">${k} pts: ${hits[k]}</span>`).join('')}${pend?`<span class="bdg o">${pend} aguardando</span>`:''}</div>
+  </div>
+  <p class="note" style="text-align:center;padding:6px 20px 0">Jogue só o que separou pra diversão. <span class="serif" style="font-size:16px">Sorte é bônus.</span></p>`;
+}
+function editBudget(){
+  openSheet(`<h2>Orçamento mensal</h2>
+    <label class="fld"><span>Quanto separar por mês (R$)</span><input id="bIn" type="number" inputmode="decimal" value="${S.budget}"></label>
+    <div class="pills" style="margin-bottom:16px">${[20,35,50,70,100].map(v=>`<button class="pill" onclick="$('#bIn').value=${v}">R$ ${v}</button>`).join('')}</div>
+    <button class="btn full" onclick="S.budget=Math.max(0,+$('#bIn').value||0);save();closeSheet();renderAll()">Salvar</button>`);
+}
+
+/* ================= JOGAR ================= */
+function renderPlay(){ PLAYM==='gen' ? renderGen() : renderVol(); }
+const FLBL = {pares:['Pares','metade costuma ser par: 7 ou 8'],primos:['Primos','2,3,5,7,11,13,17,19,23'],moldura:['Moldura','dezenas da borda do volante'],soma:['Soma','total das 15 dezenas'],rep:['Repetidas','iguais ao último concurso'],seq:['Sequência máx.','ex.: 4-5-6-7 = 4']};
+function renderGen(){
+  const g=S.gen, cov = DRAWS.length?filterCoverage():{real:0,all:0};
+  $('#play').innerHTML = `
+  <div class="card glass">
+    <div class="ct"><h3>Estilo</h3></div>
+    <div class="pills">${[['neutro','Equilibrado'],['quentes','Mais saem'],['atrasadas','Atrasadas']].map(([k,l])=>`<button class="pill ${g.mode===k?'on':''}" onclick="S.gen.mode='${k}';save();renderGen()">${l}</button>`).join('')}</div>
+    <p class="note" style="margin-top:10px">${g.mode==='neutro'?'Sorteia as dezenas por igual e só aplica os filtros.':g.mode==='quentes'?'Dá mais peso às dezenas que mais saíram nos últimos 100 concursos.':'Dá mais peso às dezenas que estão há mais tempo sem sair.'}</p>
+  </div>
+
+  <div class="card glass">
+    <div class="ct"><h3>Filtros</h3><button class="lnk" onclick="resetFilters()">Padrão</button></div>
+    ${Object.keys(FLBL).map(k=>{ const [lo,hi,on]=g.f[k]; const st=k==='soma'?5:1; return `<div class="frow">
+      <div style="flex:1"><div class="lbl" style="${on?'':'opacity:.45'}">${FLBL[k][0]}</div><div class="hint">${FLBL[k][1]}</div>
+        ${on?`<div class="rng" style="margin-top:8px"><div class="stp"><button onclick="adjF('${k}',0,-${st})">−</button><b>${lo}</b><button onclick="adjF('${k}',0,${st})">+</button></div><span class="dim">até</span><div class="stp"><button onclick="adjF('${k}',1,-${st})">−</button><b>${hi}</b><button onclick="adjF('${k}',1,${st})">+</button></div></div>`:''}</div>
+      <button class="tgl ${on?'on':''}" onclick="S.gen.f.${k}[2]=S.gen.f.${k}[2]?0:1;save();renderGen()"></button></div>`; }).join('')}
+    <div style="margin-top:12px;padding:12px;border-radius:14px;background:rgba(255,255,255,.05)">
+      <div class="row sp small"><span>Sorteios reais que passam</span><b>${(cov.real*100).toFixed(0)}%</b></div>
+      <div class="bar" style="margin:6px 0 10px"><i style="width:${cov.real*100}%"></i></div>
+      <div class="row sp small"><span>Combinações possíveis que passam</span><b>${(cov.all*100).toFixed(0)}%</b></div>
+      <div class="bar" style="margin-top:6px"><i style="width:${cov.all*100}%;background:rgba(255,255,255,.35)"></i></div>
+      <p class="note tiny" style="margin-top:8px">Se os dois números são parecidos, o filtro não te dá vantagem — só evita jogos esquisitos (e jogos "bonitos" que muita gente faz, o que dividiria o prêmio).</p>
+    </div>
+  </div>
+
+  <div class="card glass">
+    <div class="ct"><h3>Fixas e excluídas</h3><button class="lnk" onclick="S.gen.marks={};save();renderGen()">Limpar</button></div>
+    <p class="note" style="margin-bottom:12px">Toque 1× = <b style="color:#6fe596">fixa</b> (entra sempre) · 2× = <b style="color:#ff8a80">excluída</b> · 3× = livre</p>
+    <div class="grid5">${[...Array(25)].map((_,i)=>{ const n=i+1,m=g.marks[n]; return `<button class="cell ${m==='f'?'fix':m==='x'?'exc':''}" onclick="cycleMark(${n})">${pad(n)}</button>`; }).join('')}</div>
+  </div>
+
+  <div class="card glass">
+    <div class="frow" style="padding-top:0"><div><div class="lbl">Quantos jogos</div><div class="hint">${brl(g.qty*3.5)} se jogar todos</div></div>
+      <div class="stp"><button onclick="S.gen.qty=Math.max(1,S.gen.qty-1);save();renderGen()">−</button><b>${g.qty}</b><button onclick="S.gen.qty=Math.min(14,S.gen.qty+1);save();renderGen()">+</button></div></div>
+    <button class="btn full" style="margin-top:8px" onclick="generate()">Gerar jogos</button>
+  </div>
+
+  ${GENERATED.length?`<div class="sec">Sugestões</div>${GENERATED.map((nums,i)=>gameCard(nums,`gen${i}`)).join('')}`:''}`;
+}
+function gameCard(nums, key){
+  const lm = last()?last().m:null, f = feats(nums,lm), m = maskOf(nums), ex = BYMASK.get(m);
+  return `<div class="gcard glass">
+    ${ballsHTML(nums,null,true)}
+    <div class="badges">
+      <span class="bdg">${f.pares} pares</span><span class="bdg">soma ${f.soma}</span><span class="bdg">${f.primos} primos</span><span class="bdg">${f.moldura} moldura</span>${f.rep!=null?`<span class="bdg">${f.rep} repetidas</span>`:''}
+      <span class="bdg ${ex?'o':'g'}">${ex?'Já saiu (concurso '+ex+')':'Nunca saiu'}</span>
+    </div>
+    <div class="acts">
+      <button class="btn sm sec2" onclick='showHistory(${JSON.stringify(nums)})'>Histórico</button>
+      <button class="btn sm sec2" onclick='saveGame(${JSON.stringify(nums)})'>Salvar</button>
+      <button class="btn sm" onclick='openBetSheet(${JSON.stringify(nums)})'>Apostar</button>
+    </div></div>`;
+}
+function adjF(k,i,d){ const f=S.gen.f[k]; f[i]+=d; if(f[0]>f[1]) i===0?f[0]=f[1]:f[1]=f[0]; save(); renderGen(); }
+function resetFilters(){ S.gen.f=structuredClone(DEF.gen.f); save(); renderGen(); }
+function cycleMark(n){ const m=S.gen.marks; m[n] = !m[n]?'f':m[n]==='f'?'x':undefined; if(!m[n]) delete m[n]; haptic(); save(); renderGen(); }
+function saveGame(nums){
+  const m=maskOf(nums); if(S.saved.some(s=>maskOf(s.nums)===m)) return toast('Esse jogo já está salvo');
+  S.saved.unshift({id:uid(),nums,created:Date.now()}); save(); toast('Jogo salvo em Apostas');
+}
+
+function renderVol(){
+  const n=VOL.size, ok=n>=15&&n<=20, nums=[...VOL].sort((a,b)=>a-b);
+  const st = stats(100);
+  $('#play').innerHTML = `
+  <div class="card glass">
+    <div class="ct"><h3>Marque de 15 a 20</h3><button class="lnk" onclick="VOL.clear();renderVol()">Limpar</button></div>
+    <div class="grid5">${[...Array(25)].map((_,i)=>{ const x=i+1; return `<button class="cell ${VOL.has(x)?'on':''}" onclick="togVol(${x})">${pad(x)}</button>`; }).join('')}</div>
+    <div class="row sp" style="margin-top:16px">
+      <div><div style="font-weight:700;font-size:19px">${n} dezena${n!==1?'s':''}</div><div class="small muted">${ok?brl(PRICE[n])+(n>15?` · ${num(C(n,15))} jogos de 15`:''):n<15?`faltam ${15-n}`:'máximo 20'}</div></div>
+      <div class="row" style="gap:6px"><button class="btn sm sec2" onclick="surpresa()">Surpresinha</button></div>
+    </div>
+    ${ok&&PRICE[n]>S.budget?`<p class="note" style="margin-top:10px;color:var(--orange)">Esse volante custa mais que seu orçamento do mês (${brl(S.budget)}).</p>`:''}
+  </div>
+  ${n===15?gameCard(nums,'vol'):ok?`<div class="gcard glass">${ballsHTML(nums,null,true)}<div class="acts"><button class="btn sm sec2" onclick='saveGame(${JSON.stringify(nums)})'>Salvar</button><button class="btn sm" onclick='openBetSheet(${JSON.stringify(nums)})'>Apostar</button></div></div>`:''}
+  <p class="note" style="padding:0 6px">Dica: o histórico completo (se já saiu, quantas vezes teria premiado) funciona para jogos de 15 dezenas.</p>`;
+}
+function togVol(x){ VOL.has(x)?VOL.delete(x):(VOL.size<20?VOL.add(x):toast('Máximo de 20 dezenas')); haptic(); renderVol(); }
+function surpresa(){ VOL=new Set(randomGame()); haptic(); renderVol(); }
+
+function showHistory(nums){
+  const m=maskOf(nums), r=backtest(m);
+  const bal=r.won-r.cost;
+  openSheet(`<h2>Histórico do jogo</h2>
+    ${ballsHTML(nums,null,true)}
+    <div class="card" style="background:rgba(255,255,255,.05);margin-top:14px">
+      <div class="row sp"><span class="muted small">Já saiu igualzinho?</span><b class="${r.exact?'':'pos'}">${r.exact?'Sim, concurso '+r.exact:'Nunca'}</b></div>
+      <div class="row sp" style="margin-top:8px"><span class="muted small">Melhor resultado</span><b>${r.best} acertos${r.bestN?' (concurso '+r.bestN+')':''}</b></div>
+    </div>
+    <div class="sec" style="margin-top:6px">Se tivesse jogado em todos os ${num(DRAWS.length)} concursos</div>
+    <table class="tbl"><tr><th>Faixa</th><th>Vezes</th><th>Chance teórica</th></tr>
+      ${[15,14,13,12,11].map(k=>`<tr><td>${k} acertos</td><td>${r.cnt[k]}</td><td class="muted">1 em ${num(Math.round(C(25,15)/(C(15,k)*C(10,15-k))))}</td></tr>`).join('')}
+    </table>
+    <div class="kpi" style="margin-top:14px"><div><b>${brl0(r.cost)}</b><span>teria gastado*</span></div><div><b>${brl0(r.won)}</b><span>teria ganho**</span></div><div><b class="${bal>=0?'pos':'neg'}">${brl0(bal)}</b><span>saldo</span></div></div>
+    <p class="note tiny" style="margin-top:10px">* ao preço de hoje (R$ 3,50). ** 11–13 acertos com os valores fixos de hoje; 14–15 com o prêmio real de cada concurso, quando a base tem esse dado.<br><br>Isso mostra o passado: não muda a chance do próximo sorteio. Quase todo jogo dá um saldo negativo parecido — é a matemática da loteria.</p>`);
+}
+
+/* ================= APOSTAS ================= */
+function renderBets(){
+  const groups = {};
+  S.bets.slice().sort((a,b)=>b.created-a.created).forEach(b=>{ (groups[monthKey(b.created)] ||= []).push(b); });
+  const keys = Object.keys(groups);
+  $('#bets').innerHTML = `
+    ${keys.length?keys.map(k=>{ const [y,m]=k.split('-'); const sp=monthSpend(k); return `<div class="sec row sp"><span>${MONTHS[+m-1]} ${y}</span><span>${brl(sp)}</span></div>
+      <div class="list glass">${groups[k].map(betRow).join('')}</div>`; }).join('')
+    :`<div class="card glass empty">Nenhuma aposta registrada ainda.<br><br><button class="btn sm" onclick="openBetSheet()">Registrar primeira aposta</button></div>`}
+    <div class="sec">Jogos salvos</div>
+    ${S.saved.length?`<div class="list glass">${S.saved.map(s=>`<div class="li"><div class="grow">${ballsHTML(s.nums,null,true)}<div class="row" style="gap:12px;margin-top:10px">
+      <button class="small" style="color:var(--acc);font-weight:600" onclick='openBetSheet(${JSON.stringify(s.nums)})'>Apostar</button>
+      ${s.nums.length===15?`<button class="small" style="color:var(--acc);font-weight:600" onclick='showHistory(${JSON.stringify(s.nums)})'>Histórico</button>`:''}
+      <button class="small" style="color:var(--red);font-weight:600" onclick="S.saved=S.saved.filter(x=>x.id!=='${s.id}');save();renderBets()">Remover</button></div></div></div>`).join('')}</div>`
+    :`<div class="card glass empty" style="padding:18px">Jogos que você salvar no gerador aparecem aqui — bom pra repetir os seus "jogos fixos".</div>`}`;
+}
+function betRow(b){
+  const s = betStatus(b), mask=maskOf(b.nums);
+  const lastRes = [...s.res].reverse().find(r=>r.h!=null);
+  let status, cls='';
+  if(s.done===0){ status='Aguardando sorteio'; }
+  else if(s.prize>0){ status=`Ganhou ${brl(s.prize)}`; cls='pos'; }
+  else if(s.pending){ status='Conferir valor do prêmio'; cls=''; }
+  else status = `Melhor: ${s.best} acertos`;
+  if(s.done>0 && s.done<s.total) status += ` · ${s.done}/${s.total}`;
+  const lastDraw = lastRes?BYN.get(lastRes.c):null;
+  return `<button class="li" style="text-align:left;width:100%" onclick="betDetail('${b.id}')"><div class="grow">
+    <div class="row sp"><span class="t">${b.teim>1?`Concursos ${b.concurso}–${b.concurso+b.teim-1}`:`Concurso ${b.concurso}`}</span><span class="small muted">${brl(betCost(b))}</span></div>
+    <div style="margin:8px 0">${ballsHTML(b.nums, lastDraw?lastDraw.m:null, true)}</div>
+    <div class="s ${cls}">${status}${b.nums.length>15?` · ${b.nums.length} dezenas`:''}${b.note?' · '+esc(b.note):''}</div></div></button>`;
+}
+function betDetail(id){
+  const b=S.bets.find(x=>x.id===id); if(!b) return; const s=betStatus(b);
+  openSheet(`<h2>Aposta</h2>
+    ${ballsHTML(b.nums,null,true)}
+    <div class="small muted" style="margin:10px 0 4px">Registrada em ${new Date(b.created).toLocaleDateString('pt-BR')} · ${b.nums.length} dezenas · ${b.teim||1} concurso${(b.teim||1)>1?'s':''} · ${brl(betCost(b))}</div>
+    <table class="tbl" style="margin-top:8px"><tr><th>Concurso</th><th>Acertos</th><th>Prêmio</th></tr>
+    ${s.res.map(r=>`<tr><td>${r.c}</td><td>${r.h!=null?r.h:'—'}</td><td>${r.h==null?'<span class="muted">aguardando</span>':r.pending?`<button style="color:var(--acc);font-weight:600" onclick="setManual('${b.id}',${r.c})">informar valor</button>`:r.prize?`<span class="pos">${brl(r.prize)}</span>`:'—'}</td></tr>`).join('')}
+    </table>
+    ${b.nums.length>15&&s.done?`<p class="note tiny" style="margin-top:8px">Volante com ${b.nums.length} dezenas = ${num(C(b.nums.length,15))} jogos de 15. O prêmio soma todas as combinações premiadas.</p>`:''}
+    <div class="acts" style="margin-top:18px"><button class="btn sm sec2" onclick='closeSheet();setTimeout(()=>openBetSheet(${JSON.stringify(b.nums)}),300)'>Jogar de novo</button><button class="btn sm danger" onclick="delBet('${b.id}')">Excluir</button></div>`);
+}
+function setManual(id,c){
+  const b=S.bets.find(x=>x.id===id);
+  openSheet(`<h2>Valor recebido</h2><p class="note" style="margin-bottom:12px">Concurso ${c}. A base ainda não tem o valor do prêmio dessa faixa — informe o valor que aparece no resultado da Caixa.</p>
+  <label class="fld"><span>Valor (R$)</span><input id="mIn" type="number" inputmode="decimal" step="0.01"></label>
+  <button class="btn full" onclick="const b=S.bets.find(x=>x.id==='${id}');(b.manual||={})[${c}]=+$('#mIn').value||0;save();closeSheet();renderAll()">Salvar</button>`);
+}
+function delBet(id){
+  if(delBet._c!==id){ delBet._c=id; toast('Toque de novo em Excluir para confirmar'); setTimeout(()=>delBet._c=null,3000); return; }
+  S.bets=S.bets.filter(x=>x.id!==id); save(); closeSheet(); renderAll(); toast('Aposta excluída');
+}
+let BETNUMS = new Set(), BETTEIM = 1, BETOVER = false;
+function openBetSheet(nums){
+  BETNUMS = new Set(nums||[]); BETTEIM=1; BETOVER=false; drawBetSheet(true);
+}
+function drawBetSheet(first){
+  const nx=nextDraw(), n=BETNUMS.size, ok=n>=15&&n<=20, cost= ok?PRICE[n]*BETTEIM:0;
+  const spent=monthSpend(monthKey(Date.now())), after=S.budget-spent-cost;
+  const prevConc = first ? (nx.n||'') : $('#cIn').value, prevNote = first?'':$('#nIn').value;
+  const html = `<h2>Registrar aposta</h2>
+    <div class="grid5" style="gap:7px">${[...Array(25)].map((_,i)=>{ const x=i+1; return `<button class="cell ${BETNUMS.has(x)?'on':''}" style="font-size:15px" onclick="togBet(${x})">${pad(x)}</button>`; }).join('')}</div>
+    <div class="small muted" style="margin:10px 2px 14px">${n} marcada${n!==1?'s':''}${ok?' · '+brl(PRICE[n])+' por concurso':' · marque de 15 a 20'}</div>
+    <div class="row" style="gap:10px"><label class="fld" style="flex:1"><span>Concurso</span><input id="cIn" type="number" inputmode="numeric" value="${prevConc}"></label>
+    <label class="fld" style="flex:1"><span>Teimosinha</span><select id="tIn" onchange="BETTEIM=+this.value;drawBetSheet()">${TEIM.map(t=>`<option value="${t}" ${t===BETTEIM?'selected':''}>${t===1?'Só 1 concurso':t+' concursos'}</option>`).join('')}</select></label></div>
+    <label class="fld"><span>Observação (opcional)</span><input id="nIn" placeholder="ex.: lotérica do centro, bolão…" value="${esc(prevNote)}"></label>
+    ${ok?`<div class="card" style="background:rgba(255,255,255,.05);padding:14px">
+      <div class="row sp"><span class="muted">Total</span><b>${brl(cost)}</b></div>
+      <div class="row sp small" style="margin-top:6px"><span class="muted">Orçamento depois</span><b class="${after<0?'neg':''}">${brl(after)}</b></div></div>`:''}
+    ${ok&&after<0?`<p class="note" style="color:var(--orange);margin-bottom:12px">Isso passa do que você separou para o mês.${BETOVER?'':' Toque em registrar de novo se quiser mesmo assim.'}</p>`:''}
+    <button class="btn full" ${ok?'':'disabled'} onclick="confirmBet(${after<0})">Registrar</button>`;
+  if(first) openSheet(html); else $('#sheetBody').innerHTML = html;
+}
+function togBet(x){ BETNUMS.has(x)?BETNUMS.delete(x):(BETNUMS.size<20?BETNUMS.add(x):toast('Máximo de 20')); haptic(); drawBetSheet(); }
+function confirmBet(over){
+  const c=+$('#cIn').value; if(!c) return toast('Informe o concurso');
+  if(over && !BETOVER){ BETOVER=true; drawBetSheet(); return; }
+  const nums=[...BETNUMS].sort((a,b)=>a-b);
+  S.bets.push({id:uid(),nums,concurso:c,teim:BETTEIM,created:Date.now(),note:$('#nIn').value.trim()});
+  save(); closeSheet(); toast('Aposta registrada · boa sorte!'); haptic(); renderAll();
+}
+
+/* ================= ANÁLISE ================= */
+function renderStats(){
+  $('#s-count').textContent = DRAWS.length?`${num(DRAWS.length)} concursos`:'carregando…';
+  if(!DRAWS.length){ $('#stats').innerHTML='<div class="card glass empty">Carregando resultados…</div>'; return; }
+  if(STATM==='dez') return renderDez();
+  if(STATM==='pad') return renderPad();
+  renderProb();
+}
+function winPills(){ return `<div class="pills" style="margin-bottom:14px">${[[20,'Últimos 20'],[100,'Últimos 100'],[500,'Últimos 500'],['all','Todos']].map(([w,l])=>`<button class="pill ${SWIN===w?'on':''}" onclick="SWIN=${typeof w==='string'?"'all'":w};renderStats()">${l}</button>`).join('')}</div>`; }
+function renderDez(){
+  const st=stats(SWIN), exp = st.n*15/25;
+  const max=Math.max(...st.freq.slice(1)), min=Math.min(...st.freq.slice(1));
+  const order=[...Array(25)].map((_,i)=>i+1);
+  const hot=[...order].sort((a,b)=>st.freq[b]-st.freq[a]).slice(0,5), cold=[...order].sort((a,b)=>st.atraso[b]-st.atraso[a]).slice(0,5);
+  $('#stats').innerHTML = winPills()+`
+  <div class="card glass">
+    <div class="ct"><h3>Frequência</h3><span class="small muted">% dos sorteios</span></div>
+    <div class="grid5">${order.map(n=>{ const t=max===min?.5:(st.freq[n]-min)/(max-min); return `<div class="cell" style="background:rgba(${Math.round(120+90*t)},${Math.round(70-20*t)},255,${.08+.5*t})"><span style="margin-top:-8px">${pad(n)}</span><span class="sub">${(st.freq[n]/st.n*100).toFixed(0)}%</span></div>`; }).join('')}</div>
+    <p class="note tiny" style="margin-top:12px">Em média cada dezena sai em 60% dos sorteios (15 de 25). Diferenças pequenas, principalmente em janelas curtas, são variação normal do acaso.</p>
+  </div>
+  <div class="card glass">
+    <div class="ct"><h3>Mais saíram</h3></div>
+    ${hot.map(n=>`<div class="row" style="margin-bottom:8px"><span class="ball sm">${pad(n)}</span><div class="bar" style="flex:1"><i style="width:${st.freq[n]/st.n*100}%"></i></div><span class="small muted" style="width:62px;text-align:right">${st.freq[n]}×</span></div>`).join('')}
+  </div>
+  <div class="card glass">
+    <div class="ct"><h3>Mais atrasadas</h3><span class="small muted">concursos sem sair</span></div>
+    ${cold.map(n=>`<div class="row sp" style="margin-bottom:8px"><span class="ball sm">${pad(n)}</span><b>${st.atraso[n]}</b></div>`).join('')}
+    <p class="note tiny">As bolas não têm memória: uma dezena atrasada não fica "devendo" sair.</p>
+  </div>`;
+}
+function renderPad(){
+  const st=stats(SWIN), f=S.gen.f;
+  const block=(k,title,desc)=>{
+    const d=st.dist[k], keys=Object.keys(d).map(Number).sort((a,b)=>a-b); if(!keys.length) return '';
+    const tot=keys.reduce((s,x)=>s+d[x],0), mx=Math.max(...keys.map(x=>d[x]));
+    const inR = x => k==='soma' ? (x+9>=f[k][0] && x<=f[k][1]) : (x>=f[k][0]&&x<=f[k][1]);
+    const top = keys.reduce((a,b)=>d[b]>d[a]?b:a);
+    return `<div class="card glass"><div class="ct"><h3>${title}</h3><span class="small muted">mais comum: ${k==='soma'?top+'–'+(top+9):top}</span></div>
+      <p class="note tiny">${desc}</p>
+      <div class="hist">${keys.map(x=>`<div><i class="${inR(x)?'in':''}" style="height:${d[x]/mx*80}%"></i><span>${k==='soma'?x:x}</span></div>`).join('')}</div>
+      <div class="small muted" style="margin-top:8px">Faixa do seu filtro (${f[k][0]}–${f[k][1]}): <b style="color:var(--l1)">${(keys.filter(inR).reduce((s,x)=>s+d[x],0)/tot*100).toFixed(0)}%</b> dos sorteios</div></div>`;
+  };
+  $('#stats').innerHTML = winPills()+block('pares','Pares','Quantas dezenas pares saíram em cada sorteio.')+block('rep','Repetidas do anterior','Quantas dezenas repetiram do concurso anterior.')+block('soma','Soma das dezenas','Soma das 15 dezenas, em faixas de 10.')+block('moldura','Moldura','Dezenas da borda do volante (16 das 25).')+block('primos','Primos','Dezenas primas (9 das 25).')+block('seq','Maior sequência','Maior bloco de números seguidos.')
+    +`<p class="note" style="padding:0 6px">Barras roxas = dentro dos filtros do gerador. Ajuste os filtros em Jogar → Gerador.</p>`;
+}
+function renderProb(){
+  const p15=[...DRAWS].reverse().filter(d=>d.p15>0).slice(0,60).map(d=>d.p15), p14=[...DRAWS].reverse().filter(d=>d.p14>0).slice(0,60).map(d=>d.p14);
+  const med = a => { if(!a.length) return null; const s=[...a].sort((x,y)=>x-y); return s[Math.floor(s.length/2)]; };
+  const m15=med(p15)||1500000, m14=med(p14)||1500;
+  const pk = (n,k) => C(n,k)*C(25-n,15-k)/C(25,15) ; // chance de acertar exatamente k das n marcadas
+  const odds = (n,k) => C(25,15)/C(n,15); // chance de cravar 15 com n dezenas marcadas
+  let ev=0; for(let k=11;k<=15;k++){ const v=k<=13?FIX[k]:(k===14?m14:m15); ev+=pk(15,k)*v; }
+  const anyPrize = [11,12,13,14,15].reduce((s,k)=>s+pk(15,k),0);
+  $('#stats').innerHTML = `
+  <div class="card glass">
+    <div class="ct"><h3>Jogo simples (15 dezenas)</h3><span class="small muted">R$ 3,50</span></div>
+    <table class="tbl"><tr><th>Acertos</th><th>Chance</th><th>Prêmio</th></tr>
+    ${[15,14,13,12,11].map(k=>`<tr><td>${k}</td><td>1 em ${num(Math.round(1/pk(15,k)))}</td><td>${k<=13?brl(FIX[k]):'~'+brl0(k===14?m14:m15)+'*'}</td></tr>`).join('')}</table>
+    <p class="note tiny" style="margin-top:8px">* valor típico (mediana) dos últimos concursos — varia com a arrecadação e o número de ganhadores.</p>
+  </div>
+  <div class="card glass">
+    <div class="ct"><h3>O que esperar dos seus R$ 50</h3></div>
+    <div class="kpi"><div><b>${Math.floor(S.budget/3.5)}</b><span>jogos/mês</span></div><div><b>1 em ${(1/anyPrize).toFixed(1).replace('.',',')}</b><span>chance de prêmio</span></div><div><b>${brl0(ev/3.5*S.budget)}</b><span>retorno médio</span></div></div>
+    <p class="note" style="margin-top:12px">Em média, cada R$ 3,50 devolve cerca de <b>${brl(ev)}</b> (${(ev/3.5*100).toFixed(0)}%). Ou seja: no longo prazo o normal é ganhar uns prêmios pequenos (11 pontos sai mais ou menos a cada ${Math.round(1/pk(15,11))} jogos) e perder a maior parte do valor — por isso é diversão com limite, não investimento.</p>
+  </div>
+  <div class="card glass">
+    <div class="ct"><h3>Mais dezenas no volante</h3></div>
+    <table class="tbl"><tr><th>Dezenas</th><th>Preço</th><th>15 pts</th><th>14 pts</th><th>11 pts</th></tr>
+    ${[15,16,17,18,19,20].map(n=>`<tr><td>${n}</td><td>${PRICE[n]<100?brl(PRICE[n]):brl0(PRICE[n])}</td><td>1 em ${num(Math.round(odds(n,15)))}</td><td>1 em ${num(Math.round(1/pk(n,14)))}</td><td>1 em ${(1/pk(n,11)).toFixed(1).replace('.',',')}</td></tr>`).join('')}</table>
+    <p class="note tiny" style="margin-top:8px">Cada dezena a mais multiplica o preço e a chance na mesma proporção — o custo-benefício é idêntico. Com R$ 50/mês, o jogo de 16 dezenas (R$ 56) já não cabe; o bolão é o jeito de entrar em volantes maiores dividindo o custo.</p>
+  </div>
+  <div class="card glass guide">
+    <div class="ct"><h3>O que funciona de verdade</h3></div>
+    <p><b>1. Cada sorteio é independente.</b> Nenhuma técnica (quentes, atrasadas, filtros) muda a chance de um jogo de 15: é sempre 1 em 3.268.760.</p>
+    <p><b>2. Filtros evitam o estranho.</b> Jogos como 1 a 15, ou 15 ímpares, quase nunca saem como padrão — e se saíssem, muita gente teria jogado igual e você dividiria o prêmio.</p>
+    <p><b>3. Fuja dos jogos populares.</b> Datas, sequências e desenhos no volante são feitos por milhares de pessoas. Jogo aleatório filtrado divide menos.</p>
+    <p><b>4. Controle é o melhor "sistema".</b> Defina o valor, registre tudo e olhe o saldo de vez em quando. Prêmio de 11–13 pontos é ótimo para reinvestir dentro do orçamento — não para aumentá-lo.</p>
+    <p><b>5. Prêmios vencem em 90 dias</b> após o sorteio. O app avisa nas suas apostas quando você ganhou.</p>
+  </div>`;
+}
+
+/* ================= AJUSTES ================= */
+function openSettings(){
+  const l=last();
+  openSheet(`<h2>Ajustes</h2>
+  <div class="list" style="background:rgba(255,255,255,.05);margin-bottom:14px">
+    <button class="li" style="width:100%;text-align:left" onclick="closeSheet();setTimeout(editBudget,300)"><div class="grow"><div class="t">Orçamento mensal</div><div class="s">${brl(S.budget)}</div></div><span class="chev">›</span></button>
+    <button class="li" style="width:100%;text-align:left" onclick="liveCheck(true)"><div class="grow"><div class="t">Buscar último resultado</div><div class="s">${l?'Base até o concurso '+l.n:'—'}${DB_UPDATED?' · GitHub: '+new Date(DB_UPDATED).toLocaleDateString('pt-BR'):''}</div></div><span class="chev">›</span></button>
+    <button class="li" style="width:100%;text-align:left" onclick="closeSheet();setTimeout(manualDraw,300)"><div class="grow"><div class="t">Adicionar resultado à mão</div><div class="s">se a internet/atualização falhar</div></div><span class="chev">›</span></button>
+  </div>
+  <div class="list" style="background:rgba(255,255,255,.05);margin-bottom:14px">
+    <button class="li" style="width:100%;text-align:left" onclick="exportData()"><div class="grow"><div class="t">Baixar backup</div><div class="s">apostas, jogos salvos e ajustes</div></div><span class="chev">›</span></button>
+    <button class="li" style="width:100%;text-align:left" onclick="$('#fileIn').click()"><div class="grow"><div class="t">Restaurar backup</div></div><span class="chev">›</span></button>
+  </div>
+  <p class="note tiny">Seus dados ficam só neste iPhone. Resultados oficiais atualizados automaticamente após cada sorteio (seg–sáb, 20h). Faça backup de vez em quando.<br><br>Apostar deve ser diversão. Se deixar de ser, o CVV atende 24h pelo 188.</p>`);
+}
+function manualDraw(){
+  VOL_M = new Set();
+  window._mdraw = () => { $('#sheetBody').innerHTML = mdHTML(); }; openSheet(mdHTML());
+}
+let VOL_M = new Set();
+function mdHTML(){
+  const nx=nextDraw();
+  return `<h2>Resultado manual</h2>
+  <label class="fld"><span>Concurso</span><input id="mdC" type="number" inputmode="numeric" value="${$('#mdC')?.value || (last()?last().n+1:'')}"></label>
+  <div class="grid5" style="gap:7px">${[...Array(25)].map((_,i)=>{ const x=i+1; return `<button class="cell ${VOL_M.has(x)?'on':''}" style="font-size:15px" onclick="VOL_M.has(${x})?VOL_M.delete(${x}):VOL_M.size<15&&VOL_M.add(${x});_mdraw()">${pad(x)}</button>`; }).join('')}</div>
+  <div class="small muted" style="margin:10px 2px 14px">${VOL_M.size}/15 dezenas</div>
+  <button class="btn full" ${VOL_M.size===15?'':'disabled'} onclick="saveManualDraw()">Salvar resultado</button>`;
+}
+function saveManualDraw(){
+  const c=+$('#mdC').value; if(!c) return toast('Informe o concurso');
+  const now=new Date(), row=[c, now.getFullYear()+'-'+pad(now.getMonth()+1)+'-'+pad(now.getDate()), [...VOL_M].sort((a,b)=>a-b).map(pad).join(''), null,null,null,null];
+  S.extraDraws = S.extraDraws.filter(x=>x[0]!==c).concat([row]); save(); ingest([row]); closeSheet(); renderAll(); toast('Resultado salvo');
+}
+function exportData(){
+  const blob=new Blob([JSON.stringify({app:'trevo',v:1,exported:new Date().toISOString(),data:S},null,1)],{type:'application/json'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='trevo-backup-'+new Date().toISOString().slice(0,10)+'.json'; a.click();
+}
+$('#fileIn').onchange = async e => {
+  const f=e.target.files[0]; if(!f) return;
+  try{ const j=JSON.parse(await f.text()); const d=j.data||j; if(!Array.isArray(d.bets)) throw 0; S=Object.assign(structuredClone(DEF),d); save(); closeSheet(); if(S.extraDraws.length) ingest(S.extraDraws); renderAll(); toast('Backup restaurado'); }
+  catch(err){ toast('Arquivo de backup inválido'); }
+  e.target.value='';
+};
+
+/* ================= folha (sheet) ================= */
+function openSheet(html){ $('#sheetBody').innerHTML=html; $('#ov').classList.add('on'); $('#sheet').classList.add('on'); $('#sheet').scrollTop=0; }
+function closeSheet(){ $('#ov').classList.remove('on'); $('#sheet').classList.remove('on'); }
+
+/* ================= estrelas ================= */
+(function(){ const w=$('#wall'); for(let i=0;i<40;i++){ const s=document.createElement('i'); s.className='tw'; s.style.left=Math.random()*100+'%'; s.style.top=Math.random()*100+'%'; s.style.animationDelay=(Math.random()*4)+'s'; s.style.animationDuration=(3+Math.random()*4)+'s'; if(Math.random()<.6){s.style.width=s.style.height='1px';} w.appendChild(s);} })();
+
+if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{});
+document.addEventListener('visibilitychange',()=>{ if(!document.hidden) liveCheck(); });
+renderAll(); loadData();
+</script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+name: Atualizar resultados
+
+on:
+  schedule:
+    # sorteios seg–sáb às 20h (Brasília) = 23h UTC. Roda de madrugada e de manhã.
+    - cron: '17 1 * * 0,2-6'
+    - cron: '43 3 * * 0,2-6'
+    - cron: '23 12 * * *'
+  workflow_dispatch:
+  push:
+    paths: ['.github/scripts/update.py']
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python .github/scripts/update.py
+      - name: Salvar se mudou
+        run: |
+          if ! git diff --quiet data/; then
+            git config user.name "trevo-bot"
+            git config user.email "actions@users.noreply.github.com"
+            git add data/
+            git commit -m "Resultados atualizados"
+            git push
+          fi
