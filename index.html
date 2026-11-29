@@ -303,7 +303,9 @@ async function liveCheck(manual){
 function nextDraw(){
   const l = last();
   let n = l ? l.n+1 : null, date = null, est = null;
-  if(NEXT && NEXT.concurso && l && NEXT.concurso > l.n){ n = NEXT.concurso; date = NEXT.data; est = NEXT.estimativa; }
+  const today = new Date(); const tIso = today.getFullYear()+'-'+pad(today.getMonth()+1)+'-'+pad(today.getDate());
+  if(NEXT && NEXT.concurso && l && NEXT.concurso > l.n){ n = NEXT.concurso; est = NEXT.estimativa;
+    if(NEXT.data && NEXT.data >= tIso) date = NEXT.data; else n = null; }
   if(!date){ // seg a sáb, 20h
     const d = new Date(); if(d.getHours()>=20) d.setDate(d.getDate()+1);
     while(d.getDay()===0) d.setDate(d.getDate()+1);
@@ -470,7 +472,7 @@ function renderHome(){
   </div>
 
   <div class="card glass">
-    <div class="ct"><h3>Próximo sorteio</h3><span class="small muted">${nx.n?'Concurso '+nx.n:''}</span></div>
+    <div class="ct"><h3>Próximo sorteio</h3><span class="small muted">${nx.n?'Concurso '+nx.n:'aguardando resultados'}</span></div>
     <div class="row sp">
       <div><div class="big" style="font-size:24px">${nx.est?brl0(nx.est):'—'}</div><div class="small muted">${nx.est?'prêmio estimado':'estimativa indisponível'}</div></div>
       <div style="text-align:right"><div style="font-weight:700">${when}</div><div class="small muted">às 20h</div></div>
